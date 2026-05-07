@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
               Authorization: `Bearer ${token}`
             }
           };
-          const { data } = await axios.get('http://localhost:5000/api/users/profile', config);
+          const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/users/profile`, config);
           setUser(data.user);
         } catch (error) {
           console.error('Failed to fetch user', error);
@@ -31,13 +31,13 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (username, password) => {
-    const { data } = await axios.post('http://localhost:5000/api/auth/login', { username, password });
+    const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, { username, password });
     localStorage.setItem('token', data.token);
     setUser({ _id: data._id, username: data.username, email: data.email });
   };
 
   const register = async (username, email, password) => {
-    const { data } = await axios.post('http://localhost:5000/api/auth/register', { username, email, password });
+    const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/auth/register`, { username, email, password });
     localStorage.setItem('token', data.token);
     setUser({ _id: data._id, username: data.username, email: data.email });
   };

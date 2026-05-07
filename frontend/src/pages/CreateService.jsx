@@ -19,7 +19,7 @@ const CreateService = () => {
       const config = {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       };
-      await axios.post('http://localhost:5000/api/services', formData, config);
+      await axios.post(`${import.meta.env.VITE_API_URL}/services`, formData, config);
       navigate('/');
     } catch (error) {
       alert(error.response?.data?.message || 'Failed to create listing');

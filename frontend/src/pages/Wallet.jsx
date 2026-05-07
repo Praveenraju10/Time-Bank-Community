@@ -12,7 +12,7 @@ const Wallet = () => {
         const config = {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         };
-        const { data } = await axios.get('http://localhost:5000/api/users/wallet', config);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/users/wallet`, config);
         setWallet(data.wallet);
         setTransactions(data.transactions);
       } catch (error) {

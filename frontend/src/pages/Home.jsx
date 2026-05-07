@@ -16,9 +16,9 @@ const Home = () => {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         };
         const [servicesRes, statsRes, userRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/services', config),
-          axios.get('http://localhost:5000/api/users/stats', config),
-          axios.get('http://localhost:5000/api/users/profile', config)
+          axios.get(`${import.meta.env.VITE_API_URL}/services`, config),
+          axios.get(`${import.meta.env.VITE_API_URL}/users/stats`, config),
+          axios.get(`${import.meta.env.VITE_API_URL}/users/profile`, config)
         ]);
         
         setServices(servicesRes.data);
@@ -36,7 +36,7 @@ const Home = () => {
       const config = {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       };
-      await axios.post(`http://localhost:5000/api/services/${id}/request`, {}, config);
+      await axios.post(`${import.meta.env.VITE_API_URL}/services/${id}/request`, {}, config);
       window.location.reload();
     } catch (error) {
       alert(error.response?.data?.message || 'Error requesting barter');
@@ -48,7 +48,7 @@ const Home = () => {
       const config = {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       };
-      await axios.post(`http://localhost:5000/api/services/${id}/approve`, {}, config);
+      await axios.post(`${import.meta.env.VITE_API_URL}/services/${id}/approve`, {}, config);
       window.location.reload();
     } catch (error) {
       alert(error.response?.data?.message || 'Error approving barter');
@@ -60,7 +60,7 @@ const Home = () => {
       const config = {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       };
-      await axios.post(`http://localhost:5000/api/services/${id}/complete`, {}, config);
+      await axios.post(`${import.meta.env.VITE_API_URL}/services/${id}/complete`, {}, config);
       window.location.reload();
     } catch (error) {
       alert(error.response?.data?.message || 'Error completing barter');

@@ -18,7 +18,7 @@ const Profile = () => {
         const config = {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         };
-        const { data } = await axios.get('http://localhost:5000/api/users/profile', config);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/users/profile`, config);
         setUser(data.user);
         setProfileData({
           bio: data.user.bio || '',
@@ -50,7 +50,7 @@ const Profile = () => {
         skills_wanted: profileData.skills_wanted.split(',').map(s => s.trim()).filter(Boolean)
       };
 
-      await axios.put('http://localhost:5000/api/users/profile', payload, config);
+      await axios.put(`${import.meta.env.VITE_API_URL}/users/profile`, payload, config);
       setMessage('Profile updated successfully!');
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
